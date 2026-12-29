@@ -9,6 +9,9 @@ MIT License, Copyright (c) 2026 Pradeepsaranbishnoi (Pradeep Saran)
 From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/smart-emu-83
 MIT License, Copyright (c) 2026 vinodjangid07 (Vinod Jangid)
 
+From Uiverse.io by namecho - https://uiverse.io/namecho/quiet-panther-93
+MIT License, Copyright (c) 2026 namecho (Diff)
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
