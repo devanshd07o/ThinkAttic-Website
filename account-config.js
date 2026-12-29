@@ -1,0 +1,2 @@
+/* PUBLIC BROWSER CONFIG ONLY — verified website Google audience; same Supabase project, nonce checking stays enabled. Never add a service-role key or client secret. */
+window.THINKATTIC_WEB_AUTH=Object.freeze({"enabled":true,"allowedOrigin":"https://devanshd07o.github.io","googleClientId":"227790977001-7pdre1uuk465418h7hmauocoq6rrjkvs.apps.googleusercontent.com","supabaseOrigin":"https://qmeuiglstwlhnmxcjgbl.supabase.co","publicKey":"sb_publishable_CeFcYPr0Wp5f79e535I5TQ_ma4itqKT"});
