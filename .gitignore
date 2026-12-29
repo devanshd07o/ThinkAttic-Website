@@ -1,0 +1,3 @@
+generate-site.py
+*.log
+.qa/
