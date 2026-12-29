@@ -133,8 +133,11 @@
 .ta-bubble small{display:block;font-size:9px;color:var(--ta-muted);margin-top:5px}
 .ta-chat-compose{display:flex;gap:7px;padding:9px;border-top:1px solid var(--ta-line)}
 .ta-chat-compose .ta-btn{width:42px;padding:6px;flex:none}
-.ta-modal{border:1px solid var(--ta-line);background:var(--ta-card);color:var(--ta-text);border-radius:22px;box-shadow:5px 7px 0 #1119;width:min(420px,calc(100% - 30px));padding:20px;z-index:50;max-height:90%;overflow:auto;position:absolute;inset:0;margin:auto;text-align:left}
-.ta-modal::backdrop{background:#11192380}
+/* In-shell modal, never promoted to the browser top layer. The local overlay blocks only preview controls, not the page. */
+.ta-modal-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:12px 14px 18px 12px;z-index:50;overflow:hidden;background:transparent;overscroll-behavior:contain}
+.ta-modal-overlay[hidden]{display:none!important}
+.ta-modal{border:1.4px solid #171717;background:var(--ta-card);color:var(--ta-text);border-radius:22px;box-shadow:4px 5px 0 #171717;width:min(420px,100%);min-height:0;padding:20px;max-height:100%;overflow:auto;position:relative;margin:0;text-align:left;scrollbar-width:thin;overscroll-behavior:contain}
+.ta-workspace[data-mode="dark"] .ta-modal{border-color:#070a0c;box-shadow:4px 5px 0 #070a0c}
 .ta-modal h3{font-size:21px;margin-bottom:7px}
 .ta-modal p{color:var(--ta-muted);margin:0 0 13px}
 .ta-modal .ta-modalhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
@@ -196,7 +199,7 @@
  .ta-project-top{flex-direction:column}
  .ta-select{max-width:100%}
  .ta-settings-row{gap:9px}
- .ta-modal{width:calc(100% - 16px);max-height:90%;padding:16px}
+ .ta-modal-overlay{padding:9px 12px 14px 9px}.ta-modal{width:100%;max-height:100%;padding:16px}
  .ta-modal .ta-btn,.ta-btn{min-height:42px}
  .ta-modal textarea{min-height:80px}
  .ta-modal .ta-field{font-size:16px}
@@ -233,3 +236,81 @@
 @media(max-width:380px){.ta-brandline .ta-wordmark{width:82px}.ta-top .ta-demo-badge{font-size:8px}.ta-top .ta-iconbtn{width:33px;height:37px}.ta-top{gap:3px;padding-left:6px;padding-right:6px}.ta-top-actions{gap:1px}}
 
 @container(max-width:450px){.ta-top .ta-demo-badge{display:none}.ta-brandline .ta-wordmark{width:110px}}
+/* Read-only preview: actions open the local product handoff instead of mutating sample data. */
+.ta-task-preview{display:flex;align-items:center;gap:10px;border:1px solid var(--ta-line)!important;border-radius:13px;background:var(--ta-card)!important;text-align:left;padding:11px;width:100%}
+.ta-task-preview:hover{border-color:var(--ta-accent)!important}
+.ta-task-status{height:18px;width:18px;border:1.5px solid var(--ta-line);border-radius:4px;display:grid;place-items:center;flex:none}
+.ta-task-status.done{background:var(--ta-accent);color:var(--ta-accent-ink);border-color:var(--ta-accent)}
+.ta-task-status .ta-ico{width:13px;height:13px}
+.ta-task-done{text-decoration:line-through;color:var(--ta-muted)}
+.ta-task-preview>.ta-ico{margin-left:auto;color:var(--ta-muted)}
+.ta-chat-readonly{text-align:left;background:var(--ta-card)!important;border:1px solid var(--ta-line)!important;color:var(--ta-muted)!important}
+.ta-promo{display:grid;gap:10px}
+.ta-promo-banner{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--ta-accent-soft);border-radius:14px;color:var(--ta-accent);font-weight:800}
+.ta-promo-banner img{width:30px;height:auto}
+.ta-workspace[data-mode="dark"] .ta-promo-banner img{content:url('assets/mark-dark.png')}
+.ta-promo .ta-store-link{width:100%;text-decoration:none!important;min-height:44px;font-size:14px}
+.ta-promo .ta-store-link:focus-visible{outline:2px solid var(--ta-accent);outline-offset:3px}
+.ta-promo .ta-promo-status{font-size:10px;margin:-4px 0 2px;text-align:center;color:var(--ta-muted)}
+.ta-promo .ta-promo-copy{color:var(--ta-text);font-size:14px;line-height:1.55;margin:0}
+.ta-promo .ta-small{margin:0}
+@container(max-width:690px){.ta-promo .ta-promo-copy{font-size:13px}.ta-promo-banner{padding:8px 10px}.ta-promo .ta-store-link{min-height:44px}}
+
+/* A complete, coherent sample project with responsive read-only resources. */
+.ta-project-summary{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px}
+.ta-project-panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ta-project-panelhead h3,.ta-rich-card h3{font-size:16px}
+.ta-rich-card p{font-size:12px;color:var(--ta-muted);margin-top:6px}
+.ta-tag{font-size:9px;font-weight:750;letter-spacing:.015em;border:1px solid var(--ta-line);background:var(--ta-accent-soft);color:var(--ta-accent);border-radius:999px;padding:4px 8px;white-space:nowrap;display:inline-flex;align-items:center;width:max-content}
+.ta-rich-card>.ta-tag{margin-bottom:7px}
+.ta-goals{padding-left:17px;margin:5px 0 0;color:var(--ta-muted);font-size:12px}
+.ta-goals li{margin:5px 0;line-height:1.5}
+.ta-progress{width:100%;height:12px;display:block;border:0;border-radius:999px;overflow:hidden;accent-color:var(--ta-accent);background:var(--ta-over);color:var(--ta-accent);margin:10px 0}
+.ta-progress::-webkit-progress-bar{background:var(--ta-over);border-radius:999px}
+.ta-progress::-webkit-progress-value{background:var(--ta-accent);border-radius:999px}
+.ta-milestones{display:grid;gap:12px;margin-top:15px}
+.ta-milestones>div{display:flex;align-items:center;gap:8px;font-size:11px}
+.ta-milestones strong{font-weight:650;flex:1}
+.ta-milestones small{color:var(--ta-muted);font-size:10px;white-space:nowrap}
+.ta-milestone-dot{height:19px;width:19px;border:1px solid var(--ta-line);border-radius:999px;display:grid;place-items:center;flex:none}
+.ta-milestone-dot.done{background:var(--ta-accent);color:var(--ta-accent-ink)}
+.ta-milestone-dot .ta-ico{width:13px;height:13px}
+.ta-project-resource-links{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:12px}
+.ta-project-resource-links .ta-link{font-size:10.5px;justify-content:space-between;border:1px solid var(--ta-line)}
+.ta-project-cardlist{display:grid;gap:9px}
+.ta-project-rowcopy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.ta-project-rowcopy strong{font-size:13px;overflow-wrap:anywhere;line-height:1.4}
+.ta-project-rowcopy small{font-size:10px;color:var(--ta-muted);line-height:1.45}
+.ta-file-row{display:flex;align-items:center;gap:12px;border:1px solid var(--ta-line)!important;border-radius:14px;background:var(--ta-card)!important;text-align:left;padding:12px;width:100%}
+.ta-file-row:hover{border-color:var(--ta-accent)!important;background:var(--ta-over)!important}
+.ta-filetype{flex:none;width:40px;height:45px;border-radius:9px;display:grid;place-items:center;letter-spacing:.03em;font-size:10px;font-weight:800;background:#ead6c9;color:#8e3e29;border:1px solid #d8ad96}
+.ta-filetype[data-filetype="MD"],.ta-filetype[data-filetype="TXT"]{background:#dbe3de;border-color:#b1c6ba;color:#365747}
+.ta-filetype[data-filetype="CSV"]{background:#e3e5c9;border-color:#c4c797;color:#58652a}
+.ta-filetype[data-filetype="PNG"]{background:#e8dfee;border-color:#cab8d5;color:#694579}
+.ta-file-row>.ta-ico{flex:none;color:var(--ta-muted)}
+.ta-file-meta{display:flex;align-items:center;gap:12px;margin:4px 0 13px;font-size:12px;color:var(--ta-muted)}
+.ta-file-preview{padding-left:18px;font-size:12px;margin:8px 0 15px}
+.ta-file-preview li{margin:5px 0;line-height:1.5}
+.ta-link-copy{display:flex;gap:9px;align-items:center}
+.ta-link-copy>.ta-ico{color:var(--ta-accent)}
+@container(max-width:690px){.ta-project-summary{grid-template-columns:1fr}.ta-project-rowcopy small{font-size:11px}.ta-rich-card p,.ta-goals{font-size:13px}.ta-task-preview,.ta-file-row{min-height:54px;padding:10px}.ta-project-resource-links .ta-link{min-height:42px}.ta-project-tabs button{min-height:42px}.ta-filetype{width:36px;height:42px}.ta-project-rowcopy small{overflow-wrap:anywhere}}
+
+/* Platform-aware promotional CTAs. A disabled button is not a download link.
+   The only release URL is the homepage body data-android-apk-url attribute. */
+.ta-android-hero,.ta-android-hero-status,.ta-android-promo,.ta-android-promo-status{display:none!important}
+.ta-android-hero[disabled],.ta-android-promo[disabled]{cursor:not-allowed;opacity:.78}
+.ta-android-hero[disabled]::before,.ta-android-hero[disabled]::after{transform:none!important;transition:none!important;display:none}
+@media(max-width:690px){
+ .hero .ta-platform-hero{flex-direction:column;gap:9px;align-items:center;margin-bottom:18px}
+ .hero .ta-android-hero{display:inline-flex!important;min-height:48px;justify-content:center;align-items:center;width:min(310px,100%);font-weight:800}
+ .hero .ta-windows-hero{width:min(310px,100%);justify-content:center;background:#202e38;color:#e8edf0;border-color:#536673;box-shadow:none}
+ .hero .ta-explore-hero{background:transparent;border:0;padding:7px;min-height:33px;text-decoration:none}
+ .hero .ta-android-hero-status{display:block!important;color:#cbd6dc;font-size:11px;margin:4px auto 8px;max-width:305px}
+ .hero #store-status{display:block;margin:0 auto 12px;max-width:305px}
+ .hero .ta-windows-hero::before,.hero .ta-windows-hero::after{background:transparent}
+}
+@container(max-width:690px){
+ .ta-promo .ta-android-promo{display:inline-flex!important;width:100%;min-height:44px;text-decoration:none!important;font-size:14px}
+ .ta-promo .ta-android-promo-status{display:block!important}
+ .ta-promo .ta-store-link{background:var(--ta-card)!important;color:var(--ta-accent)!important;border-color:var(--ta-line)!important;font-size:13px}
+}
