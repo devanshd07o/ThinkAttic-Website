@@ -10,11 +10,11 @@ function androidReleaseUrl(){
 function bindAndroidCtas(root){
  const url=androidReleaseUrl();if(!url)return;
  root.querySelectorAll('button[data-android-cta]').forEach(button=>{
-  const a=document.createElement('a');a.className=button.className;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('data-android-cta','');if(button.hasAttribute('data-venom'))a.setAttribute('data-venom','');
+  const a=document.createElement('a');a.className=button.className;a.href=url;a.setAttribute('download','ThinkAttic-Android.apk');a.rel='noopener noreferrer';a.setAttribute('data-android-cta','');if(button.hasAttribute('data-venom'))a.setAttribute('data-venom','');
   const described=button.getAttribute('aria-describedby');if(described)a.setAttribute('aria-describedby',described);
   const span=document.createElement('span');span.textContent=button.classList.contains('nav-download-btn')?'↓ Download':'↓ Download Android APK';a.appendChild(span);button.replaceWith(a);
  });
- root.querySelectorAll('[data-android-status]').forEach(el=>el.textContent='Direct signed Android 0.4.0 APK download.');
+ root.querySelectorAll('[data-android-status]').forEach(el=>el.textContent='Android 0.4.0 Beta · 35.6 MB · Direct signed APK download.');
 }
 bindAndroidCtas(document);
 const host=document.getElementById('workspace-demo');
