@@ -14,7 +14,7 @@ function bindAndroidCtas(root){
   const described=button.getAttribute('aria-describedby');if(described)a.setAttribute('aria-describedby',described);
   const span=document.createElement('span');span.textContent=button.classList.contains('nav-download-btn')?'↓ Download':'↓ Download Android APK';a.appendChild(span);button.replaceWith(a);
  });
- root.querySelectorAll('[data-android-status]').forEach(el=>el.textContent='Android 0.4.4 Beta · 35.7 MB · Direct signed APK download.');
+ root.querySelectorAll('[data-android-status]').forEach(el=>el.textContent='Android 0.4.5 Beta · 35.7 MB · Direct signed APK download.');
 }
 bindAndroidCtas(document);
 const host=document.getElementById('workspace-demo');
@@ -132,7 +132,7 @@ function promote(action){
     'send-demo':'Connect with your team and exchange messages in the installed ThinkAttic app.'
   };
   modalOpen({ 'new-note':'New note','edit-note':'Edit note','new-project':'New project','manage-task':'Manage tasks','send-demo':'Send messages' }[action],
-    '<div class="ta-promo"><div class="ta-promo-banner"><img src="assets/mark.png" alt=""><span>Explore ThinkAttic</span></div><button type="button" class="ta-btn ta-android-promo" data-android-cta disabled aria-disabled="true" aria-describedby="ta-android-status"><span>↓ Download Android APK</span></button><p class="ta-promo-status ta-android-promo-status" id="ta-android-status" data-android-status>Signed Android 0.4.4 APK download goes live shortly.</p><p class="ta-promo-windows-text">Windows · Coming soon on Microsoft Store</p><p class="ta-promo-copy">'+esc(descriptions[action])+'</p><p class="ta-small">This browser workspace is read-only. Create and edit inside the installed app.</p><div class="ta-actions">'+button('close-modal','','Keep exploring',true)+'</div></div>');
+    '<div class="ta-promo"><div class="ta-promo-banner"><img src="assets/mark.png" alt=""><span>Explore ThinkAttic</span></div><button type="button" class="ta-btn ta-android-promo" data-android-cta disabled aria-disabled="true" aria-describedby="ta-android-status"><span>↓ Download Android APK</span></button><p class="ta-promo-status ta-android-promo-status" id="ta-android-status" data-android-status>Signed Android 0.4.5 APK download goes live shortly.</p><p class="ta-promo-windows-text">Windows · Coming soon on Microsoft Store</p><p class="ta-promo-copy">'+esc(descriptions[action])+'</p><p class="ta-small">This browser workspace is read-only. Create and edit inside the installed app.</p><div class="ta-actions">'+button('close-modal','','Keep exploring',true)+'</div></div>');
 }
 function showFile(index){
  const p=state.projects.find(x=>x.id===state.project),f=p?.files[index];if(!f)return;
