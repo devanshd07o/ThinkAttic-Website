@@ -1,4 +1,4 @@
-const CACHE_NAME = 'thinkattic-site-v9';
+const CACHE_NAME = 'thinkattic-site-v10';
 const CORE_ASSETS = [
   './',
   'index.html',
@@ -7,7 +7,7 @@ const CORE_ASSETS = [
   'site.js?v=7',
   'venom-button.js?v=5',
   'workspace-preview.css?v=5',
-  'workspace-preview.js?v=6',
+  'workspace-preview.js?v=7',
   'manifest.webmanifest',
   'assets/mark.png',
   'assets/wordmark.png',
