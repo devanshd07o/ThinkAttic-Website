@@ -1,0 +1,53 @@
+const CACHE_NAME = 'thinkattic-site-v8';
+const CORE_ASSETS = [
+  './',
+  'index.html',
+  'how-to-use.html',
+  'style.css?v=8',
+  'site.js?v=7',
+  'venom-button.js?v=5',
+  'workspace-preview.css?v=5',
+  'workspace-preview.js?v=5',
+  'manifest.webmanifest',
+  'assets/mark.png',
+  'assets/wordmark.png',
+  'assets/favicon.png',
+  'assets/icon-192.png',
+  'assets/icon-512.png',
+  'assets/Manrope.ttf',
+  'assets/Fraunces.ttf'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  event.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((hit) => hit || caches.match('index.html')))
+  );
+});

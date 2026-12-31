@@ -10,11 +10,11 @@ function androidReleaseUrl(){
 function bindAndroidCtas(root){
  const url=androidReleaseUrl();if(!url)return;
  root.querySelectorAll('button[data-android-cta]').forEach(button=>{
-  const a=document.createElement('a');a.className=button.className;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('data-android-cta','');
+  const a=document.createElement('a');a.className=button.className;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('data-android-cta','');if(button.hasAttribute('data-venom'))a.setAttribute('data-venom','');
   const described=button.getAttribute('aria-describedby');if(described)a.setAttribute('aria-describedby',described);
-  const span=document.createElement('span');span.textContent='↓ Download Android APK ↗';a.appendChild(span);button.replaceWith(a);
+  const span=document.createElement('span');span.textContent=button.classList.contains('nav-download-btn')?'↓ Download':'↓ Download Android APK';a.appendChild(span);button.replaceWith(a);
  });
- root.querySelectorAll('[data-android-status]').forEach(el=>el.textContent='Download the signed Android APK and follow your device’s installation instructions.');
+ root.querySelectorAll('[data-android-status]').forEach(el=>el.textContent='Direct signed Android 0.4.0 APK download.');
 }
 bindAndroidCtas(document);
 const host=document.getElementById('workspace-demo');
@@ -132,7 +132,7 @@ function promote(action){
     'send-demo':'Connect with your team and exchange messages in the installed ThinkAttic app.'
   };
   modalOpen({ 'new-note':'New note','edit-note':'Edit note','new-project':'New project','manage-task':'Manage tasks','send-demo':'Send messages' }[action],
-    '<div class="ta-promo"><div class="ta-promo-banner"><img src="assets/mark.png" alt=""><span>Explore ThinkAttic</span></div><button type="button" class="ta-btn ta-android-promo" data-android-cta disabled aria-disabled="true" aria-describedby="ta-android-status"><span>↓ Android APK · coming soon</span></button><p class="ta-promo-status ta-android-promo-status" id="ta-android-status" data-android-status>Android APK availability will be announced after the signed release.</p><a class="ta-btn ta-store-link" href="https://apps.microsoft.com/detail/9NW1PZFMPGD3" target="_blank" rel="noopener noreferrer" aria-describedby="ta-store-status">▦ Get on Windows ↗</a><p id="ta-store-status" class="ta-promo-status">Microsoft Store listing is in preparation; availability is not yet confirmed.</p><p class="ta-promo-copy">'+esc(descriptions[action])+'</p><p class="ta-small">This website is a read-only sample workspace. Creating and editing requires the app.</p><div class="ta-actions">'+button('close-modal','','Keep exploring',true)+'</div></div>');
+    '<div class="ta-promo"><div class="ta-promo-banner"><img src="assets/mark.png" alt=""><span>Explore ThinkAttic</span></div><button type="button" class="ta-btn ta-android-promo" data-android-cta disabled aria-disabled="true" aria-describedby="ta-android-status"><span>↓ Download Android APK</span></button><p class="ta-promo-status ta-android-promo-status" id="ta-android-status" data-android-status>Signed Android 0.4.0 APK download goes live shortly.</p><p class="ta-promo-windows-text">Windows · Coming soon on Microsoft Store</p><p class="ta-promo-copy">'+esc(descriptions[action])+'</p><p class="ta-small">This browser workspace is read-only. Create and edit inside the installed app.</p><div class="ta-actions">'+button('close-modal','','Keep exploring',true)+'</div></div>');
 }
 function showFile(index){
  const p=state.projects.find(x=>x.id===state.project),f=p?.files[index];if(!f)return;

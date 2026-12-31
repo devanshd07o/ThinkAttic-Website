@@ -1,8 +1,8 @@
 /* Scoped ThinkAttic interactive product preview. No application/network state is shared. */
 #workspace-preview{max-width:1120px}
-.ta-frame{background:#e8e4db;border:1px solid #63727a;border-radius:20px;padding:7px;box-shadow:5px 8px 0 #06090b;overflow:hidden;text-align:left}
-.ta-workspace{--ta-bg:#f3f0e8;--ta-side:#e9e5dc;--ta-card:#fcf9f5;--ta-muted:#625e56;--ta-line:#d9d0c5;--ta-text:#282723;--ta-accent:#963d28;--ta-accent-ink:#fff;--ta-accent-soft:#ead6c9;--ta-over:#eee5db;--ta-radius:18px;--ta-shadow:0 1px 2px #33231012;color:var(--ta-text);background:var(--ta-side);border-radius:13px;overflow:hidden;position:relative;container-type:inline-size;text-align:left;font-size:clamp(11px,1.1vw,14px);line-height:1.5;display:flex;flex-direction:column;height:clamp(520px,62vw,660px);min-width:0;isolation:isolate}
-.ta-workspace[data-mode="dark"]{--ta-bg:#16212a;--ta-side:#0f1922;--ta-card:#1d2b35;--ta-muted:#c0cbd1;--ta-line:#526773;--ta-text:#e8edf0;--ta-accent:#f2bb91;--ta-accent-ink:#19242c;--ta-accent-soft:#363e46;--ta-over:#293b46;--ta-shadow:none}
+.ta-frame{background:#E8E3D9;border:1px solid #CFC5B7;border-radius:28px;padding:8px;box-shadow:0 22px 54px rgba(43,36,30,.12),0 4px 12px rgba(43,36,30,.06);overflow:hidden;text-align:left}
+.ta-workspace{--ta-bg:#F5F2EB;--ta-side:#EAE5DC;--ta-card:#FFFCF8;--ta-muted:#645F56;--ta-line:#DBD3C7;--ta-text:#282722;--ta-accent:#9A442F;--ta-accent-ink:#fff;--ta-accent-soft:#F1DFD4;--ta-over:#EEE9E0;--ta-radius:18px;--ta-shadow:0 1px 2px #33231012;color:var(--ta-text);background:var(--ta-side);border-radius:16px;overflow:hidden;position:relative;container-type:inline-size;text-align:left;font-size:clamp(11px,1.1vw,14px);line-height:1.5;display:flex;flex-direction:column;height:clamp(520px,62vw,660px);min-width:0;isolation:isolate}
+.ta-workspace[data-mode="dark"]{--ta-bg:#1A1512;--ta-side:#130F0C;--ta-card:#241D19;--ta-muted:#C8BCB0;--ta-line:#4A3D35;--ta-text:#F4EEE6;--ta-accent:#F0B68F;--ta-accent-ink:#241C16;--ta-accent-soft:#3B2C24;--ta-over:#2E2520;--ta-shadow:none}
 .ta-workspace *, .ta-workspace *::before,.ta-workspace *::after{box-sizing:border-box}
 .ta-workspace button,.ta-workspace input,.ta-workspace select,.ta-workspace textarea{font:inherit;color:inherit;line-height:1.4}
 .ta-workspace button{border:0;cursor:pointer;background:none;transition:background-color .15s,color .15s,border-color .15s;touch-action:manipulation}
@@ -297,22 +297,19 @@
 
 /* Both platforms remain discoverable on the website. The demo popup adapts to its shell size.
    The only release URL is the homepage body data-android-apk-url attribute. */
-.hero .ta-android-hero{display:inline-flex!important;min-height:48px;justify-content:center;align-items:center;font-weight:800}
-.ta-android-hero[disabled],.ta-android-promo[disabled]{cursor:not-allowed;opacity:.78}
+.hero .ta-android-hero{display:inline-flex!important;min-height:52px;justify-content:center;align-items:center;font-weight:750}
+.ta-android-hero[disabled],.ta-android-promo[disabled]{cursor:default;opacity:1}
 .ta-android-hero[disabled]::before,.ta-android-hero[disabled]::after{transform:none!important;transition:none!important;display:none}
-.hero .ta-windows-hero{justify-content:center;background:#202e38;color:#e8edf0;border-color:#536673;box-shadow:none}
-.hero .ta-windows-hero::before,.hero .ta-windows-hero::after{background:transparent}
-.hero .ta-android-hero-status,.hero #store-status{display:block!important;color:#cbd6dc;font-size:11px;margin:4px auto 8px;max-width:620px}
+.hero .ta-android-hero-status,.hero #store-status{display:block!important;color:#5A544C;font-size:13px;margin:2px auto;max-width:560px}
 .ta-promo .ta-android-promo{display:inline-flex!important;width:100%;min-height:44px;text-decoration:none!important;font-size:14px}
 .ta-promo .ta-android-promo-status{display:block!important}
-.ta-promo .ta-store-link{background:var(--ta-card)!important;color:var(--ta-accent)!important;border-color:var(--ta-line)!important;font-size:13px}
+.ta-promo-windows-text{font-size:12.5px;color:var(--ta-muted);text-align:center;margin:2px 0 0}
 @media(max-width:690px){
- .hero .ta-platform-hero{flex-direction:column;gap:9px;align-items:center;margin-bottom:18px}
- .hero .ta-android-hero{width:min(310px,100%)}
- .hero .ta-windows-hero{width:min(310px,100%)}
- .hero .ta-explore-hero{background:transparent;border:0;padding:7px;min-height:33px;text-decoration:none}
- .hero .ta-android-hero-status{margin:4px auto 8px;max-width:305px}
- .hero #store-status{margin:0 auto 12px;max-width:305px}
+ .hero .ta-platform-hero{flex-direction:column;gap:12px;align-items:center;margin-bottom:14px}
+ .hero .ta-android-hero{width:min(300px,100%)}
+ .hero .ta-explore-hero{width:min(300px,100%)}
+ .hero .ta-android-hero-status{margin:2px auto;max-width:305px}
+ .hero #store-status{margin:0 auto;max-width:305px}
 }
 /* Mobile embedded app experience: the promotional popup is Android-specific.
    The separate accessible Windows Store link remains in the surrounding site hero. */
