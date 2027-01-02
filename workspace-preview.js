@@ -14,7 +14,7 @@ function bindAndroidCtas(root){
   const described=button.getAttribute('aria-describedby');if(described)a.setAttribute('aria-describedby',described);
   const span=document.createElement('span');span.textContent=button.classList.contains('nav-download-btn')?'↓ Download':'↓ Download Android APK';a.appendChild(span);button.replaceWith(a);
  });
- root.querySelectorAll('[data-android-status]').forEach(el=>el.textContent='Android 0.4.7 Beta · 35.7 MB · Direct signed APK download.');
+ root.querySelectorAll('[data-android-status]').forEach(el=>el.textContent='Android 0.4.7 Beta · 35.3 MB · Direct signed APK download.');
 }
 bindAndroidCtas(document);
 const host=document.getElementById('workspace-demo');
