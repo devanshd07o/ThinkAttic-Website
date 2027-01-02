@@ -1,9 +1,9 @@
-const CACHE_NAME = 'thinkattic-site-v19';
+const CACHE_NAME = 'thinkattic-site-v20';
 const CORE_ASSETS = [
   './',
   'index.html',
   'how-to-use.html',
-  'style.css?v=8',
+  'style.css?v=10',
   'site.js?v=7',
   'venom-button.js?v=5',
   'workspace-preview.css?v=5',

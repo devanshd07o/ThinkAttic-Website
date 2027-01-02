@@ -1243,7 +1243,7 @@ section[id]{scroll-margin-top:96px}
   padding:12px;
   border-radius:14px;
   border:1px solid var(--line);
-  background:var(--bg,var(--paper));
+  background:var(--paper);
   display:flex;
   flex-direction:column;
   gap:6px;
