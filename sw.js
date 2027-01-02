@@ -1,4 +1,4 @@
-const CACHE_NAME = 'thinkattic-site-v17';
+const CACHE_NAME = 'thinkattic-site-v18';
 const CORE_ASSETS = [
   './',
   'index.html',

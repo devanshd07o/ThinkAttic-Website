@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <link rel="stylesheet" href="workspace-preview.css?v=5">
   <script src="site.js?v=7" defer></script>
   <script src="workspace-preview.js?v=7" defer></script>
@@ -84,6 +84,7 @@
         </div>
 
         <div class="hero-meta-lines">
+          <p class="trial-note" role="status">Under active development · Public trial &amp; testing build</p>
           <p class="store-status ta-android-hero-status" id="android-status" data-android-status>Android 0.4.7 Beta · 35.7 MB · Direct signed APK download.</p>
           <p class="store-platform-note">Outside Play Store — tap <strong>Download anyway</strong> if Chrome asks.</p>
           <p class="store-platform-note" id="store-status">Coming soon on Microsoft Store</p>
@@ -191,6 +192,41 @@
             <noscript><p>Enable JavaScript for the interactive tour.</p></noscript>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section content trust-section" id="trust" aria-label="Security, transparency and verification">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">Transparency &amp; trial status</p>
+          <h2>Honest about what<br><em>is protected today.</em></h2>
+        </div>
+        <p>ThinkAttic is currently under construction for trial testing. Back up important work, and review exact encryption and verification details below before sharing.</p>
+      </div>
+      <div class="trust-grid">
+        <article class="trust-card">
+          <h3>Partial / lightweight chat E2E</h3>
+          <p>When every active member in a room uses an updated app, messages are encrypted on-device with <strong>X25519 + HKDF-SHA256 + AES-256-GCM</strong> before hitting our relay server, then deleted after delivery (7-day max auto-expiry). Rooms with older app versions temporarily fall back to the plain ephemeral queue with an in-app update notice.</p>
+          <p class="trust-limit"><strong>Current limits:</strong> room metadata (members, timestamps, size) is visible to the relay, and Signal-style per-message forward secrecy is not enabled yet. Cross-device Drive backup (<code>ta-chat-relay/</code>) is AES-256-GCM encrypted.</p>
+        </article>
+        <article class="trust-card">
+          <h3>Vault &amp; local data</h3>
+          <p>Your private <strong>Vault</strong> is encrypted locally with your passphrase (AES-256-GCM) and excluded from AI and search. Ordinary Notes and Projects are stored as unencrypted local files on your device until you opt into encrypted Drive backup.</p>
+          <p class="trust-limit"><strong>Trial notice:</strong> this release is actively tested — features, schema, and sync flows may change between beta builds.</p>
+        </article>
+        <article class="trust-card trust-card--verify">
+          <h3>Verify your download</h3>
+          <p>Every Android build uses the same signing certificate so updates install cleanly without wiping data. Match the SHA-256 checksum or read release notes before installing:</p>
+          <div class="trust-hash" aria-label="Android 0.4.7 APK SHA-256 checksum">
+            <span class="trust-hash-label">Android 0.4.7 SHA-256</span>
+            <code data-apk-sha256>720B4225D4B02529B7377A23B3C8EBB9AE7317DDAF324B98F51AF0EDD6BC6FDC</code>
+          </div>
+          <div class="trust-links">
+            <a href="https://github.com/devanshd07o/ThinkAttic-Website/releases/latest" target="_blank" rel="noopener noreferrer">Release notes ↗</a>
+            <a href="privacy.html">Privacy policy →</a>
+            <a href="how-to-use.html">Install guide →</a>
+          </div>
+        </article>
       </div>
     </section>
 
